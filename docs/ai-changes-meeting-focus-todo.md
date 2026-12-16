@@ -185,3 +185,8 @@
 - **录制中实时声纹看守（`VoiceprintProfile.swift`、`MeetingTodoViewModel.swift`）**：新增 `SpeakerVerificationPolicy.evaluateMidCaptureSegment`，记录框打开期间每 `1.5s` 校验最近 `1.6s` 发言者；一旦检测到他人插话立即中断关闭记录框（若此前已录到本人确认正文则只保留并落笔本人那段，不混入他人文字）。
 - **预检门限微调**：`triggerPreGateThreshold` 调整为 `max(0.19, baseThreshold - 0.19)`（`0.38` 阈值下为 `0.19`，仍高于实测他人 `0.157~0.187`，覆盖首遍本人「记一下」`0.205+`）。
 - **验证**：新增 2 项单元测试覆盖录制中声纹看守与尾部人声切片，全量 51 项单测通过并重新打包重启 `dist/Jot.app`。
+
+## 2026-12-16 发布 v1.0.0 本地安装与 DMG 打包脚本
+
+- **版本与脚本**：将 `Resources/Info.plist` 版本号统一设为 `1.0.0`（build `1`），新增 `scripts/build-dmg.sh` 调用 `build-app.sh release` 与 `hdiutil` 生成标准拖拽安装镜像 `dist/Jot-1.0.0-arm64.dmg` 并自动校验完整性与 SHA-256。
+- **文档与本机安装**：更新 `README.md` 补充 DMG 下载安装、首次打开解除隔离命令与源码安装步骤；将最新 `Jot.app` 安装到 `/Applications/Jot.app` 并启动验证。
