@@ -1,0 +1,4 @@
+module CSherpaOnnxBridge {
+    header "sherpa_bridge.h"
+    export *
+}
